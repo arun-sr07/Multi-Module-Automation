@@ -1,0 +1,28 @@
+<h2>📞 Autodialer Dashboard</h2>
+
+<%= form_with url: calls_path, method: :post, local: true do %>
+  <%= text_area_tag :numbers, nil, rows: 5, cols: 50, placeholder: "Paste phone numbers (one per line)" %><br>
+  <%= submit_tag "Start Calling" %>
+<% end %>
+
+<hr>
+
+<h3>📋 Call Logs</h3>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Phone Number</th>
+    <th>Status</th>
+    <th>Time</th>
+  </tr>
+  <% @call_logs.each do |log| %>
+    <tr>
+      <td><%= log.phone_number %></td>
+      <td><%= log.status %></td>
+      <td><%= log.created_at.strftime("%d %b %Y, %H:%M") %></td>
+    </tr>
+  <% end %>
+</table>
+
+<hr>
+
+<a href="/ai">🧠 Go to AI Command Interface</a>

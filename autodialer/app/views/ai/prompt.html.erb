@@ -1,0 +1,14 @@
+<h2>🧠 AI Command Interface</h2>
+
+<%= form_with url: ai_execute_path, method: :post, local: true do %>
+  <%= text_field_tag :command, nil, placeholder: "e.g. Make a call to 1800123456", size: 50 %>
+  <%= submit_tag "Execute" %>
+<% end %>
+
+<% if @message.present? %>
+  <p><strong><%= @message %></strong></p>
+<% end %>
+
+<hr>
+
+<a href="/">⬅ Back to Dashboard</a>
